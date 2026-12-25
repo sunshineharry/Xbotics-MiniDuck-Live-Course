@@ -1,0 +1,154 @@
+# 小鸭子 MiniDuck 强化学习直播课：三个包，一个环境。
+#
+#   miniduck_sim/   仿真，对外只有 DuckEnv
+#   training/       训练与评测（TorchRL 的强化学习组件，Lightning 的训练循环）
+#   deploy/         把训练好的策略导出成网页仿真台与机器人使用的文件
+#
+# 安装（仓库根目录）：uv sync
+[project]
+name = "miniduck"
+version = "1.0.0"
+description = "MiniDuck 的仿真、训练与部署"
+# 上游 microduck_rl 依赖的 bam 要求 Python 低于 3.13。
+requires-python = ">=3.12, <3.13"
+dependencies = [
+    # 任务的奖励函数与 BAM 舵机模型来自 pollen 的 microduck_rl，固定在一个提交上（见 tool.uv.sources）。
+    # 机器人模型用 miniduck_sim/model/ 里这一版硬件的。
+    "mjlab-microduck",
+    # 物理引擎固定到上游 uv.lock 的版本，编译出的模型与上游训练时一致。
+    "mujoco==3.10.0",
+    # 训练：Lightning 管理训练循环、存盘与日志；TorchRL 提供优势估计、PPO 损失、动作分布与回放池。
+    # TorchRL 0.14.1 对应 torch 2.9 与 tensordict 0.14。
+    "lightning",
+    "torch==2.9.1",
+    "torchrl==0.14.1",
+    "tensordict==0.14.3",
+    "gymnasium",
+    "numpy",
+    "scipy",
+    # 训练曲线的离线记录；评测录像的缩略图。
+    "wandb",
+    "pillow",
+    # 导出：ONNX 计算图与元数据，并用 onnxruntime 读回校验。
+    "onnx",
+    "onnxruntime",
+]
+
+[dependency-groups]
+# 代码检查
+dev = [
+    "ruff",
+    "import-linter",
+]
+# 上课使用：notebook、画图、网页仿真台的本机服务
+course = [
+    "jupyterlab",
+    # 训练的进度条在 JupyterLab 里显示需要它
+    "ipywidgets",
+    "matplotlib",
+    # 在 notebook 里播放一段画面，需要系统里有 ffmpeg
+    "mediapy",
+    # web_sim/scripts/serve.py 的网页服务
+    "aiohttp",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["miniduck_sim", "training", "deploy"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+# 检查仿真、训练、部署与 notebook；固件工具、网页与 SDK 按各自的写法维护。
+extend-exclude = ["firmware", "web_sim", "sdk"]
+
+[tool.ruff.lint]
+select = [
+  "E",      # pycodestyle 错误
+  "F",      # pyflakes：未定义的名字、未使用的 import
+  "I",      # isort：import 的顺序
+  "B",      # bugbear：可变默认参数等
+  "UP",     # pyupgrade
+  "C4",     # 推导式
+  "SIM",    # 可简化的写法
+  "S110",   # try-except-pass
+  "S112",   # try-except-continue
+  "BLE",    # 捕获范围过宽的异常
+  "ARG",    # 未使用的参数
+  "RUF100", # 过期的 noqa
+  "T20",    # print：屏幕输出一律走 logging
+]
+ignore = ["E501"]   # 行尾的中文说明会超出行长
+
+[tool.ruff.lint.per-file-ignores]
+# 命令行入口把结果打印到屏幕上。
+"training/evaluate.py" = ["T20"]
+"deploy/{export,policy_config}.py" = ["T20"]
+# notebook 里边写边看：需要打印，import 放在用到它的那一格。
+"notebooks/**" = ["T20", "E402", "I001"]
+# Lightning 的钩子参数由框架规定，用不到也要写。
+"training/{ppo,supermimic,callbacks}.py" = ["ARG002"]
+"notebooks/02_day2/*.ipynb" = ["ARG002"]
+"notebooks/03_day3/*.ipynb" = ["F401"]        # sys 用在 ! 开头的命令里
+
+# 包之间的依赖方向：`uv run lint-imports`。训练与部署只往下用仿真；七个动作互不 import。
+[tool.importlinter]
+root_packages = ["miniduck_sim", "training", "deploy"]
+include_external_packages = true
+
+[[tool.importlinter.contracts]]
+name = "训练与部署在上，仿真在下"
+type = "layers"
+layers = ["deploy", "training", "miniduck_sim"]
+
+[[tool.importlinter.contracts]]
+name = "仿真包内部：环境 → 动作 → 参考动作、交接 → 传感器 → 随机化 → 舵机、地面、镜像"
+type = "layers"
+layers = [
+    "miniduck_sim.env",
+    "miniduck_sim.tasks",
+    "miniduck_sim.motions | miniduck_sim.handover",
+    "miniduck_sim.sensors",
+    "miniduck_sim.randomization",
+    "miniduck_sim.servo | miniduck_sim.ground | miniduck_sim.mirror",
+]
+
+[[tool.importlinter.contracts]]
+name = "七个动作互不 import"
+type = "independence"
+modules = [
+    "miniduck_sim.tasks.walk",
+    "miniduck_sim.tasks.standup",
+    "miniduck_sim.tasks.sitstand",
+    "miniduck_sim.tasks.ground_pick",
+    "miniduck_sim.tasks.ball_kick",
+    "miniduck_sim.tasks.roulade",
+    "miniduck_sim.tasks.track",
+]
+
+[[tool.importlinter.contracts]]
+name = "训练代码不碰模拟器，只认 DuckEnv"
+type = "forbidden"
+source_modules = ["training"]
+forbidden_modules = ["mjlab", "mujoco", "mujoco_warp", "warp"]
+allow_indirect_imports = true
+
+[tool.uv]
+# uv sync 一次装齐检查与上课用的全部依赖。
+default-groups = ["dev", "course"]
+# 下面四条与上游 microduck_rl 的 pyproject 一致：uv 只读取工作区根目录的 override。
+override-dependencies = [
+    # bam 要求 protobuf<4.0（用于这里不使用的通信功能），会把 onnx 限制到一个没有安装包的版本。
+    "protobuf>=4.0,<7.0",
+    "onnx>=1.20.1",
+    # bam 依赖的 zmq==0.0.0 是 PyPI 上的占位包，这里只使用 bam.mjlab，去掉它。
+    "zmq ; python_version < '3.0'",
+    # BAM 固定到上游 uv.lock 里的提交。
+    "better-actuator-models @ git+https://github.com/Rhoban/bam.git@62bd8ce12154340be97e06f7f41a0ca8f116d967",
+]
+
+[tool.uv.sources]
+mjlab-microduck = { git = "https://github.com/pollen-robotics/microduck_rl", rev = "ceca01706143d729305baa94cbd8ab990979e325" }

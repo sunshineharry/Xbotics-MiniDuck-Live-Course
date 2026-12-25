@@ -1,0 +1,11 @@
+# 当前版本的唯一声明。
+
+[course]
+version = "v1.0.0-alpha.1"
+
+[hardware]
+id = "2026-11-26-hd1910"
+servo = "飞特 HD-1910"
+servo_key = "feetech/hd1910"
+board = "V0.2 头板 + 身体板"
+mass_kg = 0.7927

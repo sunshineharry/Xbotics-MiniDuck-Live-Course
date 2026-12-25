@@ -1,0 +1,67 @@
+# 构建并发布课程网站（先导课教程 + 四套课件）与在线网页仿真台到 GitHub Pages。
+# 地址：
+#   课程主页与先导课教程：https://sunshineharry.github.io/Xbotics-MiniDuck-Live-Course/
+#   在线网页仿真台：      https://sunshineharry.github.io/Xbotics-MiniDuck-Live-Course/web-sim/
+name: 发布课程网站与网页仿真台
+
+# 只有推送 main 与 docs/github-pages 时才发布，网页仿真台取自 main；推送其他分支不影响已上线的网站。
+on:
+  push:
+    branches: [main, docs/github-pages]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: 检出课程网站源码（docs/github-pages）
+        uses: actions/checkout@v4
+        with:
+          ref: refs/heads/docs/github-pages
+          path: site-docs
+
+      - name: 检出网页仿真台产物（main）
+        uses: actions/checkout@v4
+        with:
+          ref: refs/heads/main
+          path: site-main
+
+      - name: 配置 GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: 构建 Sphinx 课程网站并挂载网页仿真台
+        run: |
+          curl -LsSf https://astral.sh/uv/install.sh | sh
+          "$HOME/.local/bin/uv" run --no-project --python 3.12 \
+            --with-requirements site-docs/docs/requirements.txt \
+            sphinx-build -E -a -b html site-docs/docs _site
+          mkdir -p _site/web-sim
+          cp -r site-main/web_sim/dist/. _site/web-sim/
+          touch _site/.nojekyll
+
+      - name: 上传 Pages 产物
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: 发布到 GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

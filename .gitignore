@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+.venv/
+.ruff_cache/
+.ipynb_checkpoints/
+*.egg-info/
+
+# 训练、评测、导出的产物
+/runs/
+wandb/
+lightning_logs/
+*.mp4
+
+# notebook 运行后留下的权重与录像缩略图
+notebooks/**/*.ckpt
+notebooks/**/*.png
