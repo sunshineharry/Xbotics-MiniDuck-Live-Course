@@ -9,8 +9,8 @@ pdf = "MiniDuck强化学习直播-day1-v4.pdf"
 
 [decks.day2]
 title = "第二天 · PPO 原理与 TorchRL + Lightning 实战"
-version = "v2"
-pdf = "MiniDuck强化学习直播-day2-v2.pdf"
+version = "v3"
+pdf = "MiniDuck强化学习直播-day2-v3.pdf"
 
 [decks.day3]
 title = "第三天 · 奖励设计、域随机化与导出试跑"

@@ -26,24 +26,23 @@
 <img src="../_static/slides/day2/25.webp" width="1600" height="900" loading="lazy" alt="第 25 页：7.2 减去参照：动作的优势">
 <img src="../_static/slides/day2/26.webp" width="1600" height="900" loading="lazy" alt="第 26 页：7.3 用优势加权">
 <img src="../_static/slides/day2/27.webp" width="1600" height="900" loading="lazy" alt="第 27 页：7.4 Actor 与 Critic 两个网络">
-<img src="../_static/slides/day2/28.webp" width="1600" height="900" loading="lazy" alt="第 28 页：7.5 用价值估计评价每一步">
-<img src="../_static/slides/day2/29.webp" width="1600" height="900" loading="lazy" alt="第 29 页：7.6 优势估计：分摊摔倒的影响">
-<img src="../_static/slides/day2/30.webp" width="1600" height="900" loading="lazy" alt="第 30 页：7.7 更新幅度过大的后果">
-<img src="../_static/slides/day2/31.webp" width="1600" height="900" loading="lazy" alt="第 31 页：7.8 概率比：策略改变了多少">
-<img src="../_static/slides/day2/32.webp" width="1600" height="900" loading="lazy" alt="第 32 页：7.9 PPO 的裁剪">
-<img src="../_static/slides/day2/33.webp" width="1600" height="900" loading="lazy" alt="第 33 页：7.10 PPO 损失的三个组成部分">
-<img src="../_static/slides/day2/34.webp" width="1600" height="900" loading="lazy" alt="第 34 页：7.11 划分小批：一轮数据用于 20 次更新">
-<img src="../_static/slides/day2/35.webp" width="1600" height="900" loading="lazy" alt="第 35 页：7.12 一轮 PPO 训练">
-<img src="../_static/slides/day2/36.webp" width="1600" height="900" loading="lazy" alt="第 36 页：7.13 三种算法各训练 1500 轮">
-<img src="../_static/slides/day2/37.webp" width="1600" height="900" loading="lazy" alt="第 37 页：7.14 三种算法的行走效果">
-<img src="../_static/slides/day2/38.webp" width="1600" height="900" loading="lazy" alt="第 38 页：动手：跑通 300 轮 PPO 训练">
-<img src="../_static/slides/day2/39.webp" width="1600" height="900" loading="lazy" alt="第 39 页：8.1 创建环境并运行一步">
-<img src="../_static/slides/day2/40.webp" width="1600" height="900" loading="lazy" alt="第 40 页：8.2 组装 model 与 data">
-<img src="../_static/slides/day2/41.webp" width="1600" height="900" loading="lazy" alt="第 41 页：8.3 配置 Trainer 并启动训练">
-<img src="../_static/slides/day2/42.webp" width="1600" height="900" loading="lazy" alt="第 42 页：8.4 现场动手：训练 300 轮">
-<img src="../_static/slides/day2/43.webp" width="1600" height="900" loading="lazy" alt="第 43 页：8.5 两个回调：随机化范围与学习率">
-<img src="../_static/slides/day2/44.webp" width="1600" height="900" loading="lazy" alt="第 44 页：8.6 训练曲线：平均奖励与回合长度">
-<img src="../_static/slides/day2/45.webp" width="1600" height="900" loading="lazy" alt="第 45 页：8.7 批量评测：256 台机器人的结果">
-<img src="../_static/slides/day2/46.webp" width="1600" height="900" loading="lazy" alt="第 46 页：小结">
-<img src="../_static/slides/day2/47.webp" width="1600" height="900" loading="lazy" alt="第 47 页">
+<img src="../_static/slides/day2/28.webp" width="1600" height="900" loading="lazy" alt="第 28 页：7.5 优势估计：分摊摔倒的影响">
+<img src="../_static/slides/day2/29.webp" width="1600" height="900" loading="lazy" alt="第 29 页：7.6 更新幅度过大的后果">
+<img src="../_static/slides/day2/30.webp" width="1600" height="900" loading="lazy" alt="第 30 页：7.7 概率比：策略改变了多少">
+<img src="../_static/slides/day2/31.webp" width="1600" height="900" loading="lazy" alt="第 31 页：7.8 PPO 的裁剪">
+<img src="../_static/slides/day2/32.webp" width="1600" height="900" loading="lazy" alt="第 32 页：7.9 PPO 损失的三个组成部分">
+<img src="../_static/slides/day2/33.webp" width="1600" height="900" loading="lazy" alt="第 33 页：7.10 划分小批：一轮数据用于 20 次更新">
+<img src="../_static/slides/day2/34.webp" width="1600" height="900" loading="lazy" alt="第 34 页：7.11 一轮 PPO 训练">
+<img src="../_static/slides/day2/35.webp" width="1600" height="900" loading="lazy" alt="第 35 页：7.12 三种算法各训练 1500 轮">
+<img src="../_static/slides/day2/36.webp" width="1600" height="900" loading="lazy" alt="第 36 页：7.13 三种算法的行走效果">
+<img src="../_static/slides/day2/37.webp" width="1600" height="900" loading="lazy" alt="第 37 页：动手：跑通 300 轮 PPO 训练">
+<img src="../_static/slides/day2/38.webp" width="1600" height="900" loading="lazy" alt="第 38 页：8.1 创建环境并运行一步">
+<img src="../_static/slides/day2/39.webp" width="1600" height="900" loading="lazy" alt="第 39 页：8.2 组装 model 与 data">
+<img src="../_static/slides/day2/40.webp" width="1600" height="900" loading="lazy" alt="第 40 页：8.3 配置 Trainer 并启动训练">
+<img src="../_static/slides/day2/41.webp" width="1600" height="900" loading="lazy" alt="第 41 页：8.4 现场动手：训练 300 轮">
+<img src="../_static/slides/day2/42.webp" width="1600" height="900" loading="lazy" alt="第 42 页：8.5 两个回调：随机化范围与学习率">
+<img src="../_static/slides/day2/43.webp" width="1600" height="900" loading="lazy" alt="第 43 页：8.6 训练曲线：平均奖励与回合长度">
+<img src="../_static/slides/day2/44.webp" width="1600" height="900" loading="lazy" alt="第 44 页：8.7 批量评测：256 台机器人的结果">
+<img src="../_static/slides/day2/45.webp" width="1600" height="900" loading="lazy" alt="第 45 页：小结">
+<img src="../_static/slides/day2/46.webp" width="1600" height="900" loading="lazy" alt="第 46 页">
 </div>
